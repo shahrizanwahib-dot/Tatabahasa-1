@@ -1,0 +1,1105 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ms">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Tatabahasa: Transisi 6-7 (Edisi Guru)</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;900&display=swap" rel="stylesheet">\
+    \
+    <style>\
+        body \{ \
+            font-family: 'Plus Jakarta Sans', sans-serif; \
+            background-color: #ffffff; \
+            color: #000000;\
+            overflow: hidden; \
+        \}\
+\
+        /* TIPOGRAFI GAYA SWISS */\
+        .huge-title \{\
+            font-size: 10vw;\
+            font-weight: 900;\
+            line-height: 0.8;\
+            letter-spacing: -0.05em;\
+            text-transform: uppercase;\
+        \}\
+\
+        .outline-text \{\
+            color: transparent;\
+            -webkit-text-stroke: 3px #000;\
+        \}\
+\
+        /* SUSUN ATUR & PAPARAN */\
+        .view-mode \{ display: none; height: 100vh; width: 100vw; overflow: hidden; \}\
+        .view-mode.active \{ display: block; \}\
+        \
+        .slide \{ display: none; height: 100%; padding: 6rem 4rem 4rem 4rem; flex-direction: column; \}\
+        .slide.active \{ display: flex; animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); \}\
+\
+        @keyframes fadeUp \{ from \{ opacity: 0; transform: translateY(20px); \} to \{ opacity: 1; transform: translateY(0); \} \}\
+\
+        /* NAVIGASI & ELEMEN BRUTAL */\
+        .swiss-nav \{\
+            position: fixed; top: 0; left: 0; right: 0;\
+            border-bottom: 4px solid #000;\
+            display: flex; justify-content: space-between; align-items: center;\
+            padding: 1rem 4rem; background: #fff; z-index: 50;\
+            text-transform: uppercase; font-weight: 900;\
+        \}\
+\
+        .brutal-btn \{\
+            border: 4px solid #000; padding: 1rem 3rem; font-size: 1.8rem; font-weight: 900;\
+            text-transform: uppercase; background: #fff; cursor: pointer; transition: 0.2s;\
+            box-shadow: 6px 6px 0 #000;\
+        \}\
+        .brutal-btn:hover \{ background: #000; color: #fff; box-shadow: 2px 2px 0 #000; transform: translate(4px, 4px); \}\
+        \
+        /* TLAC OVERLAY */\
+        #tlac-overlay \{\
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;\
+            background: rgba(0,0,0,0.95); color: #fff; z-index: 200; display: none;\
+            flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 5rem;\
+        \}\
+\
+        /* VOICE ZOOM OVERLAY - FULLPAGE CHUNKY ZOOM */\
+        #voice-zoom-overlay \{\
+            position: fixed; inset: 0;\
+            background: #000000; z-index: 150;\
+            display: none; flex-direction: column; justify-content: center; align-items: center;\
+            padding: 2rem;\
+        \}\
+\
+        /* SUCCESS ANIMATION BANNER */\
+        #success-banner \{\
+            position: fixed; top: 15%; left: 50%; transform: translateX(-50%);\
+            background: #22c55e; color: white; border: 6px solid #000;\
+            padding: 1.5rem 4rem; font-size: 3rem; font-weight: 900;\
+            box-shadow: 10px 10px 0 #000; display: none; z-index: 200;\
+            text-transform: uppercase; letter-spacing: 0.1em;\
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);\
+        \}\
+\
+        @keyframes bounceIn \{\
+            0% \{ transform: translate(-50%, -100%) scale(0.3); opacity: 0; \}\
+            50% \{ transform: translate(-50%, 15px) scale(1.1); opacity: 0.8; \}\
+            70% \{ transform: translate(-50%, -5px) scale(0.95); opacity: 0.9; \}\
+            100% \{ transform: translate(-50%, 0) scale(1); opacity: 1; \}\
+        \}\
+    </style>\
+</head>\
+<body>\
+\
+    <!-- BANNER JAWAPAN BETUL -->\
+    <div id="success-banner">\
+        JAWAPAN BETUL! \uc0\u55356 \u57225 \
+    </div>\
+\
+    <!-- OVERLAY TLAC (COLD CALL dll) -->\
+    <div id="tlac-overlay">\
+        <div id="tlac-tag" class="text-red-500 font-black uppercase tracking-[0.3em] mb-8 text-2xl">COLD CALL</div>\
+        <div id="tlac-msg" class="text-6xl font-black uppercase leading-tight mb-16 w-3/4"></div>\
+        <button onclick="closeTLAC()" class="brutal-btn bg-white text-black hover:bg-red-600 hover:text-white">TUTUP</button>\
+    </div>\
+\
+    <!-- OVERLAY GERAK SUARA KOSA KATA - FULLPAGE ZOOM -->\
+    <div id="voice-zoom-overlay" onclick="closeZoomImage()">\
+        <div class="border-[10px] border-black bg-white p-4 w-full h-full flex flex-col items-center justify-between shadow-[25px_20px_0_#fff] relative">\
+            <div class="absolute top-4 right-4 bg-red-600 text-white border-4 border-black px-4 py-2 font-black cursor-pointer uppercase text-xl z-10" onclick="closeZoomImage()">TUTUP X</div>\
+            <img id="voice-zoom-img" src="" alt="Visual Zoom" class="h-[75vh] w-full object-contain border-8 border-black bg-slate-200">\
+            <h2 id="voice-zoom-label" class="text-7xl font-black uppercase text-black tracking-tight leading-none py-4">FOKUS GAMBAR</h2>\
+        </div>\
+    </div>\
+\
+    <!-- SKRIN MULA -->\
+    <div id="auth-view" class="view-mode active bg-yellow-400">\
+        <div class="flex flex-col h-full justify-center items-center gap-10 relative">\
+            <div class="absolute top-4 left-4 font-black bg-black text-white px-4 py-2 uppercase text-sm">Tekan 'F' untuk Fullscreen</div>\
+            <h1 class="huge-title text-center leading-none mb-4">SLAID<br>GURU.</h1>\
+            <p class="text-2xl font-black uppercase bg-black text-white px-4 py-2">Transisi Tatabahasa: Year 6 &rarr; Year 7</p>\
+            <div class="mt-8">\
+                <button onclick="startClass()" class="brutal-btn bg-white hover:bg-black hover:text-white">MULA KELAS &rarr;</button>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- MOD GURU (SLAID) -->\
+    <div id="teacher-view" class="view-mode">\
+        <nav class="swiss-nav">\
+            <div class="flex gap-4 items-center">\
+                <span class="bg-black text-white px-3 py-1 text-sm tracking-widest">SLAID</span>\
+                <span class="text-xl hidden md:inline">TATABAHASA ASAS</span>\
+                <button onclick="toggleVoiceControl()" id="voice-toggle-btn" class="ml-4 border-2 border-black px-3 py-1 text-sm font-black uppercase text-red-600 bg-slate-100 hover:bg-black hover:text-white transition-colors">\uc0\u55356 \u57252  SUARA: OFF</button>\
+                <span id="voice-status-text" class="text-sm font-black text-green-600 uppercase ml-4 bg-green-50 px-3 py-1 border border-green-500 hidden rounded">Mendengar...</span>\
+            </div>\
+            <div class="flex gap-8 items-center text-2xl">\
+                <button onclick="changeSlide(-1)" class="hover:text-blue-600 focus:outline-none">PREV</button>\
+                <span id="slide-counter" class="text-blue-600 border-x-4 border-black px-4">01/18</span>\
+                <button onclick="changeSlide(1)" class="hover:text-blue-600 focus:outline-none">NEXT</button>\
+            </div>\
+        </nav>\
+\
+        <!-- ======================= PENGENALAN ======================= -->\
+        \
+        <!-- Slaid 1: Tajuk Utama -->\
+        <div class="slide active" id="t-slide-1">\
+            <div class="flex-1 flex flex-col justify-center">\
+                <h1 class="huge-title">GOLONGAN<br><span class="outline-text">KATA.</span></h1>\
+                <p class="text-4xl font-black uppercase mt-8 border-l-8 border-blue-600 pl-6 text-slate-700">Fokus: Kata Nama, Kata Kerja, Kata Adjektif</p>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 2: Visible Thinking (See-Think-Wonder) -->\
+        <div class="slide" id="t-slide-2">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">FASA 1: SEE-THINK-WONDER</h2>\
+                <button onclick="openTLAC('COLD CALL', 'Sebutkan SATU perkara atau perbuatan yang sedang berlaku dalam gambar ini.')" class="bg-red-600 text-white px-4 py-2 font-black uppercase hover:bg-black transition-colors shadow-[4px_4px_0_#000]">Buka Soalan</button>\
+            </div>\
+            <div class="flex-1 flex gap-8">\
+                <div class="w-2/3 border-8 border-black relative bg-slate-200 overflow-hidden">\
+                    <img src="stesen-bas.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop'" alt="Stesen Bas" class="w-full h-full object-cover">\
+                </div>\
+                <div class="w-1/3 flex flex-col justify-center">\
+                    <h1 class="text-7xl font-black uppercase leading-none mb-6">APA<br>YANG<br>BERLAKU?</h1>\
+                    <p class="text-2xl font-bold uppercase text-slate-500">Perhatikan suasana di stesen bas ini selama 30 saat. Sebut "Gambar" untuk besarkan.</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- ======================= KATA NAMA ======================= -->\
+\
+        <!-- Slaid 3: Kata Nama - Definisi -->\
+        <div class="slide bg-yellow-400 text-black" id="t-slide-3">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA NAMA: DEFINISI</h2>\
+                <span class="bg-white text-black border-4 border-black px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Direct Instruction</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center items-center text-center">\
+                <h1 class="text-[8vw] font-black uppercase leading-none mb-10">KATA NAMA</h1>\
+                <div class="bg-white border-8 border-black p-10 max-w-5xl shadow-[15px_15px_0_#000]">\
+                    <p class="text-4xl font-bold leading-tight">Kata yang digunakan untuk menamakan <span class="text-blue-600 font-black underline">manusia</span>, <span class="text-green-600 font-black underline">haiwan</span>, <span class="text-red-600 font-black underline">tempat</span>, dan <span class="text-purple-600 font-black underline">benda</span>.</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 4: Kata Nama - Visual -->\
+        <div class="slide bg-white text-black" id="t-slide-4">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA NAMA: VISUAL ANCHOR</h2>\
+                <span class="bg-yellow-400 text-black border-4 border-black px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Anchor</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center gap-8">\
+                <p class="text-3xl font-bold uppercase text-slate-500 text-center mb-4">Sebut "Gambar" untuk BESARKAN (Fullpage):</p>\
+                <div class="flex gap-8 justify-center h-2/3">\
+                    <div onclick="triggerZoomImage('bas.jpg', 'BAS')" class="w-1/3 relative border-8 border-black overflow-hidden group shadow-[10px_10px_0_#000] cursor-pointer">\
+                        <img src="bas.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&q=80'" alt="Bas" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-yellow-400 border-4 border-black px-6 py-2">\
+                            <span class="text-4xl font-black uppercase">BAS (Benda)</span>\
+                        </div>\
+                    </div>\
+                    <div onclick="triggerZoomImage('beg.jpg', 'BEG')" class="w-1/3 relative border-8 border-black overflow-hidden group shadow-[10px_10px_0_#000] cursor-pointer">\
+                        <img src="beg.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80'" alt="Beg" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-yellow-400 border-4 border-black px-6 py-2">\
+                            <span class="text-4xl font-black uppercase">BEG (Benda)</span>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 5: Kata Nama - Pengisian Kategori (Gambar Ditambah) -->\
+        <div class="slide bg-slate-100 text-black" id="t-slide-5">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA NAMA: KATEGORI BERGAMBAR</h2>\
+                <button onclick="revealAllKategori()" class="bg-black text-white px-4 py-2 font-black uppercase hover:bg-yellow-400 hover:text-black shadow-[4px_4px_0_#000]">Papar Semua</button>\
+            </div>\
+            <div class="flex-1 grid grid-cols-4 gap-6 pt-6">\
+                <!-- Manusia -->\
+                <div class="border-4 border-black bg-white p-4 shadow-[6px_6px_0_#000] flex flex-col justify-between">\
+                    <h3 class="text-2xl font-black text-blue-600 border-b-4 border-black pb-2 uppercase text-center">MANUSIA</h3>\
+                    <img src="pemandu.jpg" onerror="this.src='https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=400&q=80'" class="h-40 w-full object-cover border-4 border-black mt-2" alt="Pemandu">\
+                    <div class="my-4">\
+                        <p id="kat-manusia" class="text-3xl font-black uppercase text-center text-slate-300">_______</p>\
+                    </div>\
+                    <button onclick="revealKategori('kat-manusia', 'PEMANDU')" class="bg-black text-white font-bold py-2 w-full uppercase hover:bg-blue-600">Sebut / Klik</button>\
+                </div>\
+                <!-- Haiwan -->\
+                <div class="border-4 border-black bg-white p-4 shadow-[6px_6px_0_#000] flex flex-col justify-between">\
+                    <h3 class="text-2xl font-black text-green-600 border-b-4 border-black pb-2 uppercase text-center">HAIWAN</h3>\
+                    <img src="kucing.jpg" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80'" class="h-40 w-full object-cover border-4 border-black mt-2" alt="Kucing">\
+                    <div class="my-4">\
+                        <p id="kat-haiwan" class="text-3xl font-black uppercase text-center text-slate-300">_______</p>\
+                    </div>\
+                    <button onclick="revealKategori('kat-haiwan', 'KUCING')" class="bg-black text-white font-bold py-2 w-full uppercase hover:bg-green-600">Sebut / Klik</button>\
+                </div>\
+                <!-- Tempat -->\
+                <div class="border-4 border-black bg-white p-4 shadow-[6px_6px_0_#000] flex flex-col justify-between">\
+                    <h3 class="text-2xl font-black text-red-600 border-b-4 border-black pb-2 uppercase text-center">TEMPAT</h3>\
+                    <img src="stesen-bas.jpg" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80'" class="h-40 w-full object-cover border-4 border-black mt-2" alt="Stesen">\
+                    <div class="my-4">\
+                        <p id="kat-tempat" class="text-3xl font-black uppercase text-center text-slate-300">_______</p>\
+                    </div>\
+                    <button onclick="revealKategori('kat-tempat', 'STESEN')" class="bg-black text-white font-bold py-2 w-full uppercase hover:bg-red-600">Sebut / Klik</button>\
+                </div>\
+                <!-- Benda -->\
+                <div class="border-4 border-black bg-white p-4 shadow-[6px_6px_0_#000] flex flex-col justify-between">\
+                    <h3 class="text-2xl font-black text-purple-600 border-b-4 border-black pb-2 uppercase text-center">BENDA</h3>\
+                    <img src="tiket.jpg" onerror="this.src='https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=400&q=80'" class="h-40 w-full object-cover border-4 border-black mt-2" alt="Tiket">\
+                    <div class="my-4">\
+                        <p id="kat-benda" class="text-3xl font-black uppercase text-center text-slate-300">_______</p>\
+                    </div>\
+                    <button onclick="revealKategori('kat-benda', 'TIKET')" class="bg-black text-white font-bold py-2 w-full uppercase hover:bg-purple-600">Sebut / Klik</button>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 6: Kata Nama - CFU -->\
+        <div class="slide bg-slate-100 text-black" id="t-slide-6">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase text-blue-600">KATA NAMA: CHECK FOR UNDERSTANDING</h2>\
+                <button onclick="openTLAC('SHOW ME', 'Angkat Papan Putih mini anda sekarang!')" class="bg-black text-white px-4 py-2 font-black uppercase hover:bg-blue-600 transition-colors shadow-[4px_4px_0_#000]">Tunjuk Papan</button>\
+            </div>\
+            <div class="flex-1 flex flex-col items-center justify-center text-center">\
+                <div class="bg-white border-8 border-black p-12 w-full max-w-4xl shadow-[15px_15px_0_#000]">\
+                    <h3 class="text-4xl font-black uppercase mb-6 text-red-600 border-b-4 border-red-600 inline-block pb-2">PAPAN PUTIH MINI:</h3>\
+                    <p class="text-5xl font-bold uppercase leading-tight mb-8">\
+                        Tuliskan <span class="text-blue-600 font-black">DUA (2) Kata Nama</span> yang terdapat di dalam beg sekolah anda.\
+                    </p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- ======================= KATA KERJA ======================= -->\
+\
+        <!-- Slaid 7: Kata Kerja - Definisi -->\
+        <div class="slide bg-green-500 text-black" id="t-slide-7">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA KERJA: DEFINISI</h2>\
+                <span class="bg-white text-black border-4 border-black px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Direct Instruction</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center items-center text-center">\
+                <h1 class="text-[8vw] font-black uppercase leading-none mb-10">KATA KERJA</h1>\
+                <div class="bg-white border-8 border-black p-10 max-w-5xl shadow-[15px_15px_0_#000]">\
+                    <p class="text-4xl font-bold leading-tight">Kata yang menunjukkan <span class="text-green-600 font-black underline">perbuatan</span>, <span class="text-green-600 font-black underline">tindakan</span>, atau <span class="text-green-600 font-black underline">pergerakan</span> yang dilakukan oleh pembuat.</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 8: Kata Kerja - Visual -->\
+        <div class="slide bg-black text-white" id="t-slide-8">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA KERJA: VISUAL ANCHOR</h2>\
+                <span class="bg-green-500 text-black border-4 border-white px-4 py-2 font-black uppercase shadow-[4px_4px_0_#fff]">Anchor</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center gap-8">\
+                <p class="text-3xl font-bold uppercase text-slate-400 text-center mb-4">Sebut "Gambar" untuk BESARKAN (Fullpage):</p>\
+                <div class="flex gap-8 justify-center h-2/3">\
+                    <div onclick="triggerZoomImage('berlari.jpg', 'BERLARI')" class="w-1/3 relative border-8 border-white overflow-hidden group shadow-[10px_10px_0_#22c55e] cursor-pointer">\
+                        <img src="berlari.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1528629297340-d1d466945dc5?w=800&q=80'" alt="Berlari" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-green-500 border-4 border-white px-6 py-2 text-black">\
+                            <span class="text-4xl font-black uppercase">BERLARI</span>\
+                        </div>\
+                    </div>\
+                    <div onclick="triggerZoomImage('membawa.jpg', 'MEMBAWA')" class="w-1/3 relative border-8 border-white overflow-hidden group shadow-[10px_10px_0_#22c55e] cursor-pointer">\
+                        <img src="membawa.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=800&q=80'" alt="Membawa" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-green-500 border-4 border-white px-6 py-2 text-black">\
+                            <span class="text-4xl font-black uppercase">MEMBAWA</span>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 9: Kata Kerja - Tunjuk Gambar & Jawab Suara -->\
+        <div class="slide bg-white text-black" id="t-slide-9">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA KERJA: TEKA GAMBAR</h2>\
+                <span class="bg-green-500 text-black border-4 border-black px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Jawab Guna Suara</span>\
+            </div>\
+            <div class="flex-1 flex gap-8 pt-6">\
+                <div class="w-1/2 border-8 border-black relative bg-slate-200">\
+                    <img src="berlari.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1528629297340-d1d466945dc5?q=80&w=1000&auto=format&fit=crop'" alt="Aksi Lari" class="w-full h-full object-cover">\
+                </div>\
+                <div class="w-1/2 flex flex-col justify-center gap-6">\
+                    <h3 class="text-5xl font-black uppercase leading-tight text-green-600">APA YANG SEDANG DIBUAT?</h3>\
+                    <p class="text-2xl font-bold text-slate-700">Tengok gambar di sebelah. Beritahu guru, apakah KATA KERJA yang sedang dilakukan?</p>\
+                    \
+                    <div class="bg-black text-white p-8 border-4 border-black shadow-[6px_6px_0_#22c55e] mt-4 text-center">\
+                        <p class="text-xl font-bold uppercase text-slate-400 mb-4">Jawapan Anda:</p>\
+                        <p id="verb-teka-blank" class="text-5xl font-black text-slate-500 underline decoration-8 underline-offset-8">________</p>\
+                    </div>\
+                    <button onclick="revealVerbAnswer('teka-blank', 'BERLARI')" class="bg-slate-200 text-black border-4 border-black font-bold px-4 py-3 uppercase text-2xl hover:bg-green-400 mt-4">Papar Jawapan</button>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 10: Kata Kerja - Lakonan Pantas Ber-GIF -->\
+        <div class="slide bg-slate-900 text-white" id="t-slide-10">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase text-green-400">KATA KERJA: LAKONAN PANTAS (CHARADES)</h2>\
+                <span class="bg-green-500 text-black px-4 py-1 font-black uppercase text-sm">Joy Factor</span>\
+            </div>\
+            <div class="flex-1 flex gap-8 pt-6">\
+                <!-- Kiri: Pilihan Aksi -->\
+                <div class="w-1/2 flex flex-col justify-center gap-6">\
+                    <h3 class="text-4xl font-black uppercase">Klik atau sebut aksi di bawah untuk lihat contoh:</h3>\
+                    <button onclick="triggerCharadeVisual('memandu.gif', 'MEMANDU')" class="brutal-btn text-black text-left py-4 px-6 hover:bg-green-400">&rarr; MEMANDU</button>\
+                    <button onclick="triggerCharadeVisual('membaca.gif', 'MEMBACA')" class="brutal-btn text-black text-left py-4 px-6 hover:bg-green-400">&rarr; MEMBACA</button>\
+                    <button onclick="triggerCharadeVisual('menjerit.gif', 'MENJERIT')" class="brutal-btn text-black text-left py-4 px-6 hover:bg-green-400">&rarr; MENJERIT</button>\
+                </div>\
+                <!-- Kanan: Dynamic Visual Demonstration GIF -->\
+                <div class="w-1/2 border-8 border-white bg-black flex flex-col items-center justify-center relative shadow-[10px_10px_0_#22c55e]">\
+                    <div id="charade-placeholder" class="text-center p-8">\
+                        <p class="text-3xl font-bold uppercase tracking-widest text-slate-400 animate-pulse">Sebut aksi untuk melihat animasi GIF...</p>\
+                    </div>\
+                    <div id="charade-visual-box" class="hidden flex-col items-center justify-center h-full w-full bg-slate-800 relative">\
+                        <img id="charade-animation-demo" src="" alt="Animasi Charades" class="w-full h-full object-cover opacity-80">\
+                        <h4 id="charade-demo-label" class="absolute bottom-10 bg-black text-white px-8 py-2 border-4 border-white text-5xl font-black uppercase text-green-400 shadow-[8px_8px_0_#22c55e]">LABEL</h4>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- ======================= KATA ADJEKTIF ======================= -->\
+\
+        <!-- Slaid 11: Kata Adjektif - Definisi -->\
+        <div class="slide bg-red-500 text-white" id="t-slide-11">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA ADJEKTIF: DEFINISI</h2>\
+                <span class="bg-black text-white border-4 border-white px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Direct Instruction</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center items-center text-center">\
+                <h1 class="text-[8vw] font-black uppercase leading-none mb-10">KATA ADJEKTIF</h1>\
+                <div class="bg-black border-8 border-white p-10 max-w-5xl shadow-[15px_15px_0_#000]">\
+                    <p class="text-4xl font-bold leading-tight">Kata yang menerangkan <span class="text-red-500 font-black underline">sifat</span>, <span class="text-red-500 font-black underline">keadaan</span>, <span class="text-red-500 font-black underline">warna</span>, ukuran atau bentuk sesuatu Kata Nama.</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 12: Kata Adjektif - Visual -->\
+        <div class="slide bg-white text-black" id="t-slide-12">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">KATA ADJEKTIF: VISUAL ANCHOR</h2>\
+                <span class="bg-red-500 text-white border-4 border-black px-4 py-2 font-black uppercase shadow-[4px_4px_0_#000]">Anchor</span>\
+            </div>\
+            <div class="flex-1 flex flex-col justify-center gap-8">\
+                <p class="text-3xl font-bold uppercase text-slate-500 text-center mb-4">Sebut "Gambar" untuk BESARKAN (Fullpage):</p>\
+                <div class="flex gap-8 justify-center h-2/3">\
+                    <div onclick="triggerZoomImage('sesak.jpg', 'SESAK')" class="w-1/3 relative border-8 border-black overflow-hidden group shadow-[10px_10px_0_#000] cursor-pointer">\
+                        <img src="sesak.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1517731889410-51ceea4ca828?w=800&q=80'" alt="Sesak" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-red-500 text-white border-4 border-black px-6 py-2">\
+                            <span class="text-4xl font-black uppercase">SESAK (Keadaan)</span>\
+                        </div>\
+                    </div>\
+                    <div onclick="triggerZoomImage('berat.jpg', 'BERAT')" class="w-1/3 relative border-8 border-black overflow-hidden group shadow-[10px_10px_0_#000] cursor-pointer">\
+                        <img src="berat.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1586724237569-f3a0c1dee8c6?w=800&q=80'" alt="Berat" class="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500">\
+                        <div class="absolute bottom-6 left-6 bg-red-500 text-white border-4 border-black px-6 py-2">\
+                            <span class="text-4xl font-black uppercase">BERAT (Ukuran)</span>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 13: Kata Adjektif - Teka Melalui Gambar & Suara -->\
+        <div class="slide bg-slate-900 text-white" id="t-slide-13">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase text-red-500">KATA ADJEKTIF: TEKA GAMBAR</h2>\
+                <span class="bg-red-500 text-white border-4 border-white px-4 py-2 font-black uppercase shadow-[4px_4px_0_#fff]">Sebut Jawapan</span>\
+            </div>\
+            <div class="flex-1 flex gap-8 pt-6">\
+                <div class="w-1/2 border-8 border-white relative bg-slate-800">\
+                    <img id="adj-image-context" src="sesak.jpg" data-zoomable="true" onerror="this.src='https://images.unsplash.com/photo-1517731889410-51ceea4ca828?q=80&w=2069&auto=format&fit=crop'" alt="Suasana" class="w-full h-full object-cover">\
+                </div>\
+                <div class="w-1/2 flex flex-col justify-center gap-6">\
+                    <h3 class="text-4xl font-black uppercase text-yellow-400">BAGAIMANA KEADAAN BAS INI?</h3>\
+                    <p class="text-2xl font-bold text-slate-300">Sila nyatakan KATA ADJEKTIF yang menerangkan suasana dalam gambar menggunakan suara:</p>\
+                    \
+                    <div class="bg-black border-4 border-slate-700 p-8 shadow-[8px_8px_0_#ef4444] text-center">\
+                        <p class="text-3xl font-bold mb-4">Keadaan di situ sangat:</p>\
+                        <p id="adj-speech-blank" class="text-6xl font-black text-slate-500 underline decoration-8 underline-offset-8 mt-4">________</p>\
+                    </div>\
+                    <div class="flex gap-4">\
+                        <button onclick="checkManualAdjective('SESAK')" class="bg-white text-black font-bold px-6 py-3 text-2xl uppercase border-2 border-black hover:bg-red-500 hover:text-white transition-colors w-full mt-4">Papar Jawapan (SESAK)</button>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 14: Kata Adjektif - CFU Berbilang Latihan (4 Soalan) -->\
+        <div class="slide bg-slate-100 text-black" id="t-slide-14">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase text-red-600">KATA ADJEKTIF: KUIZ SUARA PANTAS</h2>\
+                <div class="flex gap-2">\
+                    <button onclick="prevAdjQuiz()" class="bg-slate-300 px-3 py-1 font-black">&larr;</button>\
+                    <span id="adj-quiz-counter" class="font-black text-xl px-2">1 / 4</span>\
+                    <button onclick="nextAdjQuiz()" class="bg-slate-300 px-3 py-1 font-black">&rarr;</button>\
+                </div>\
+            </div>\
+            <div class="flex-1 flex flex-col items-center justify-center text-center">\
+                <!-- Soalan 1 -->\
+                <div id="adj-q-1" class="adj-quiz-step bg-white border-8 border-black p-10 w-full max-w-5xl shadow-[15px_15px_0_#000]">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-red-600">SOALAN 1</h3>\
+                    <p class="text-4xl font-bold uppercase leading-tight mb-8">Berikan kata adjektif untuk menggambarkan enjin bas yang berbunyi sangat kuat.</p>\
+                    <p class="text-[3rem] font-black uppercase">\
+                        "Enjin bas itu berbunyi sangat <span id="adj-blank-1" class="text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]">________</span>."\
+                    </p>\
+                    <div class="grid grid-cols-2 gap-4 mt-8">\
+                        <button onclick="checkAdjQuizAnswer(1, 'BISING')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">A. BISING</button>\
+                        <button onclick="checkAdjQuizAnswer(1, 'WANGI')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">B. WANGI</button>\
+                    </div>\
+                </div>\
+                <!-- Soalan 2 -->\
+                <div id="adj-q-2" class="adj-quiz-step bg-white border-8 border-black p-10 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-red-600">SOALAN 2</h3>\
+                    <p class="text-4xl font-bold uppercase leading-tight mb-8">Apakah ukuran bagi beg pakaian yang penuh dengan barang?</p>\
+                    <p class="text-[3rem] font-black uppercase">\
+                        "Beg pakaian penumpang itu sangat <span id="adj-blank-2" class="text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]">________</span>."\
+                    </p>\
+                    <div class="grid grid-cols-2 gap-4 mt-8">\
+                        <button onclick="checkAdjQuizAnswer(2, 'BERAT')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">A. BERAT</button>\
+                        <button onclick="checkAdjQuizAnswer(2, 'TAJAM')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">B. TAJAM</button>\
+                    </div>\
+                </div>\
+                <!-- Soalan 3 -->\
+                <div id="adj-q-3" class="adj-quiz-step bg-white border-8 border-black p-10 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-red-600">SOALAN 3</h3>\
+                    <p class="text-4xl font-bold uppercase leading-tight mb-8">Bagaimanakah keadaan bas ekspres yang memotong kenderaan lain?</p>\
+                    <p class="text-[3rem] font-black uppercase">\
+                        "Bas ekspres itu memandu dengan sangat <span id="adj-blank-3" class="text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]">________</span>."\
+                    </p>\
+                    <div class="grid grid-cols-2 gap-4 mt-8">\
+                        <button onclick="checkAdjQuizAnswer(3, 'LAJU')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">A. LAJU</button>\
+                        <button onclick="checkAdjQuizAnswer(3, 'TAMPAN')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">B. TAMPAN</button>\
+                    </div>\
+                </div>\
+                <!-- Soalan 4 -->\
+                <div id="adj-q-4" class="adj-quiz-step bg-white border-8 border-black p-10 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-red-600">SOALAN 4</h3>\
+                    <p class="text-4xl font-bold uppercase leading-tight mb-8">Sifat tandas awam yang tidak dicuci.</p>\
+                    <p class="text-[3rem] font-black uppercase">\
+                        "Tandas di stesen bas itu sangat <span id="adj-blank-4" class="text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]">________</span>."\
+                    </p>\
+                    <div class="grid grid-cols-2 gap-4 mt-8">\
+                        <button onclick="checkAdjQuizAnswer(4, 'BERSIH')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">A. BERSIH</button>\
+                        <button onclick="checkAdjQuizAnswer(4, 'KOTOR')" class="border-4 border-black p-4 text-2xl font-black uppercase hover:bg-red-500 hover:text-white">B. KOTOR</button>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- ======================= PENUTUP & KUIZ KESELURUHAN ======================= -->\
+\
+        <!-- Slaid 15: Sintesis - Everybody Writes -->\
+        <div class="slide bg-blue-600 text-white" id="t-slide-15">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase">FASA 3: SINTESIS (EVERYBODY WRITES)</h2>\
+                <button onclick="openTLAC('SHOW ME', 'Angkat Papan Putih anda sekarang dalam 3... 2... 1!')" class="bg-black text-white px-4 py-2 font-black uppercase hover:bg-yellow-400 transition-colors shadow-[4px_4px_0_#000]">Tunjuk Papan</button>\
+            </div>\
+            <div class="flex-1 flex flex-col items-center justify-center text-center">\
+                <div class="bg-black border-8 border-white p-12 z-10 shadow-[15px_15px_0_#fff] w-full max-w-5xl">\
+                    <h3 class="text-4xl font-black uppercase mb-6 text-yellow-400 border-b-4 border-yellow-400 inline-block pb-2">ARAHAN: CABARAN MASTER</h3>\
+                    <p class="text-4xl font-bold uppercase leading-tight mb-8">\
+                        Bina SATU ayat yang menggabungkan ketiga-tiga elemen:<br><br>\
+                        <span class="text-blue-400">1 Kata Nama</span> + \
+                        <span class="text-green-400">1 Kata Kerja</span> + \
+                        <span class="text-red-400">1 Kata Adjektif</span>\
+                    </p>\
+                    <p class="text-2xl font-black uppercase bg-white text-black inline-block px-4 py-2">Tulis di papan putih mini anda sekarang!</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 16: Kuiz Laju Keseluruhan Berbilang Soalan (4 Soalan) -->\
+        <div class="slide bg-yellow-400 text-black" id="t-slide-16">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">\
+                <h2 class="text-3xl font-black uppercase">FASA 4: KUIZ LISAN PANTAS</h2>\
+                <div class="flex gap-2">\
+                    <button onclick="prevLisanQuiz()" class="bg-white border-2 border-black px-3 py-1 font-black">&larr;</button>\
+                    <span id="lisan-quiz-counter" class="font-black text-xl px-2">1 / 4</span>\
+                    <button onclick="nextLisanQuiz()" class="bg-white border-2 border-black px-3 py-1 font-black">&rarr;</button>\
+                </div>\
+            </div>\
+            <div class="flex-1 flex flex-col items-center justify-center text-center relative">\
+                <!-- Lisan Soalan 1 -->\
+                <div id="lisan-q-1" class="lisan-quiz-step bg-white border-8 border-black p-12 w-full max-w-5xl shadow-[15px_15px_0_#000]">\
+                    <p class="text-3xl font-bold uppercase text-slate-500 mb-6">KATA KERJA:</p>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-10">\
+                        "Lelaki itu sedang <span id="quiz-blank-1" class="text-slate-400 inline-block border-b-8 border-slate-400 min-w-[200px]">________</span> beg."\
+                    </p>\
+                    <button onclick="revealQuizAnswer(1, 'MEMBAWA')" class="bg-black text-white px-6 py-2 uppercase font-bold hover:bg-yellow-500 hover:text-black">Papar Jawapan</button>\
+                </div>\
+                <!-- Lisan Soalan 2 -->\
+                <div id="lisan-q-2" class="lisan-quiz-step bg-white border-8 border-black p-12 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <p class="text-3xl font-bold uppercase text-slate-500 mb-6">KATA NAMA:</p>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-10">\
+                        "Pemandu sedang memeriksa tayar <span id="quiz-blank-2" class="text-slate-400 inline-block border-b-8 border-slate-400 min-w-[200px]">________</span>."\
+                    </p>\
+                    <button onclick="revealQuizAnswer(2, 'BAS')" class="bg-black text-white px-6 py-2 uppercase font-bold hover:bg-yellow-500 hover:text-black">Papar Jawapan</button>\
+                </div>\
+                <!-- Lisan Soalan 3 -->\
+                <div id="lisan-q-3" class="lisan-quiz-step bg-white border-8 border-black p-12 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <p class="text-3xl font-bold uppercase text-slate-500 mb-6">KATA ADJEKTIF:</p>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-10">\
+                        "Stesen bas yang sesak itu sangat <span id="quiz-blank-3" class="text-slate-400 inline-block border-b-8 border-slate-400 min-w-[200px]">________</span>."\
+                    </p>\
+                    <button onclick="revealQuizAnswer(3, 'BISING')" class="bg-black text-white px-6 py-2 uppercase font-bold hover:bg-yellow-500 hover:text-black">Papar Jawapan</button>\
+                </div>\
+                <!-- Lisan Soalan 4 -->\
+                <div id="lisan-q-4" class="lisan-quiz-step bg-white border-8 border-black p-12 w-full max-w-5xl shadow-[15px_15px_0_#000] hidden">\
+                    <p class="text-3xl font-bold uppercase text-slate-500 mb-6">KATA NAMA:</p>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-10">\
+                        "Penumpang itu menyerahkan <span id="quiz-blank-4" class="text-slate-400 inline-block border-b-8 border-slate-400 min-w-[200px]">________</span> kepada pemandu."\
+                    </p>\
+                    <button onclick="revealQuizAnswer(4, 'TIKET')" class="bg-black text-white px-6 py-2 uppercase font-bold hover:bg-yellow-500 hover:text-black">Papar Jawapan</button>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 17: Stretch It (Pasif - 4 Soalan Baharu) -->\
+        <div class="slide bg-slate-900 text-white" id="t-slide-17">\
+            <div class="flex justify-between items-end mb-4 border-b-4 border-white pb-2">\
+                <h2 class="text-3xl font-black uppercase text-green-400">FASA 5: STRETCH IT</h2>\
+                <div class="flex gap-2 items-center">\
+                    <button onclick="openTLAC('STRETCH IT', 'Sebutkan ayat pasif dengan pantas!')" class="bg-red-600 text-white px-4 py-2 font-black uppercase hover:bg-white hover:text-black transition-colors shadow-[4px_4px_0_#fff] mr-4">Buka Stretch It</button>\
+                    <button onclick="prevStretch()" class="bg-white text-black px-3 py-1 font-black">&larr;</button>\
+                    <span id="stretch-counter" class="font-black text-xl px-2">1 / 4</span>\
+                    <button onclick="nextStretch()" class="bg-white text-black px-3 py-1 font-black">&rarr;</button>\
+                </div>\
+            </div>\
+            <!-- Stretch Soalan 1 -->\
+            <div id="stretch-q-1" class="stretch-step flex-1 flex flex-col items-center justify-center text-center">\
+                <div class="bg-black border-4 border-slate-600 p-12 w-full max-w-5xl shadow-[15px_15px_0_#334155]">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-blue-400">AYAT AKTIF 1:</h3>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-12">"Pemandu <span class="text-green-500 underline">memeriksa</span> tayar bas."</p>\
+                    <div class="border-t-4 border-dashed border-slate-600 pt-8">\
+                        <p class="text-2xl font-bold uppercase text-slate-400 mb-4">TUKAR KEPADA AYAT PASIF:</p>\
+                        <p class="text-4xl font-black uppercase text-white">"Tayar bas <span id="stretch-blank-1" class="text-slate-600 inline-block border-b-8 border-slate-600 min-w-[200px]">________</span> oleh pemandu."</p>\
+                    </div>\
+                </div>\
+                <button onclick="revealStretchAnswer(1, 'DIPERIKSA')" class="mt-8 bg-white text-black px-8 py-3 font-black uppercase hover:bg-green-500 shadow-[4px_4px_0_#fff]">Papar Pasif 1</button>\
+            </div>\
+            <!-- Stretch Soalan 2 -->\
+            <div id="stretch-q-2" class="stretch-step flex-1 flex-col items-center justify-center text-center hidden">\
+                <div class="bg-black border-4 border-slate-600 p-12 w-full max-w-5xl shadow-[15px_15px_0_#334155]">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-blue-400">AYAT AKTIF 2:</h3>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-12">"Penumpang <span class="text-green-500 underline">membeli</span> tiket."</p>\
+                    <div class="border-t-4 border-dashed border-slate-600 pt-8">\
+                        <p class="text-2xl font-bold uppercase text-slate-400 mb-4">TUKAR KEPADA AYAT PASIF:</p>\
+                        <p class="text-4xl font-black uppercase text-white">"Tiket <span id="stretch-blank-2" class="text-slate-600 inline-block border-b-8 border-slate-600 min-w-[200px]">________</span> oleh penumpang."</p>\
+                    </div>\
+                </div>\
+                <button onclick="revealStretchAnswer(2, 'DIBELI')" class="mt-8 bg-white text-black px-8 py-3 font-black uppercase hover:bg-green-500 shadow-[4px_4px_0_#fff]">Papar Pasif 2</button>\
+            </div>\
+            <!-- Stretch Soalan 3 -->\
+            <div id="stretch-q-3" class="stretch-step flex-1 flex-col items-center justify-center text-center hidden">\
+                <div class="bg-black border-4 border-slate-600 p-12 w-full max-w-5xl shadow-[15px_15px_0_#334155]">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-blue-400">AYAT AKTIF 3:</h3>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-12">"Pihak stesen <span class="text-green-500 underline">menubuhkan</span> jadual ketat."</p>\
+                    <div class="border-t-4 border-dashed border-slate-600 pt-8">\
+                        <p class="text-2xl font-bold uppercase text-slate-400 mb-4">TUKAR KEPADA AYAT PASIF:</p>\
+                        <p class="text-4xl font-black uppercase text-white">"Jadual ketat <span id="stretch-blank-3" class="text-slate-600 inline-block border-b-8 border-slate-600 min-w-[200px]">________</span> oleh pihak stesen."</p>\
+                    </div>\
+                </div>\
+                <button onclick="revealStretchAnswer(3, 'DITUBUHKAN')" class="mt-8 bg-white text-black px-8 py-3 font-black uppercase hover:bg-green-500 shadow-[4px_4px_0_#fff]">Papar Pasif 3</button>\
+            </div>\
+            <!-- Stretch Soalan 4 -->\
+            <div id="stretch-q-4" class="stretch-step flex-1 flex-col items-center justify-center text-center hidden">\
+                <div class="bg-black border-4 border-slate-600 p-12 w-full max-w-5xl shadow-[15px_15px_0_#334155]">\
+                    <h3 class="text-3xl font-black uppercase mb-4 text-blue-400">AYAT AKTIF 4:</h3>\
+                    <p class="text-[3.5rem] font-black uppercase leading-tight mb-12">"Pekerja <span class="text-green-500 underline">membersihkan</span> bas itu."</p>\
+                    <div class="border-t-4 border-dashed border-slate-600 pt-8">\
+                        <p class="text-2xl font-bold uppercase text-slate-400 mb-4">TUKAR KEPADA AYAT PASIF:</p>\
+                        <p class="text-4xl font-black uppercase text-white">"Bas itu <span id="stretch-blank-4" class="text-slate-600 inline-block border-b-8 border-slate-600 min-w-[200px]">________</span> oleh pekerja."</p>\
+                    </div>\
+                </div>\
+                <button onclick="revealStretchAnswer(4, 'DIBERSIHKAN')" class="mt-8 bg-white text-black px-8 py-3 font-black uppercase hover:bg-green-500 shadow-[4px_4px_0_#fff]">Papar Pasif 4</button>\
+            </div>\
+        </div>\
+\
+        <!-- Slaid 18: Exit Ticket -->\
+        <div class="slide bg-red-600 text-white" id="t-slide-18">\
+            <div class="flex-1 flex flex-col justify-center items-center text-center">\
+                <h2 class="text-[8vw] font-black uppercase tracking-tighter leading-none mb-12">EXIT<br>TICKET.</h2>\
+                <div class="bg-white text-black p-10 border-8 border-black shadow-[15px_15px_0_#000] w-full max-w-4xl">\
+                    <p class="text-4xl font-bold uppercase mb-6 text-slate-500">Sebelum tamat kelas, hantar kertas jawapan anda:</p>\
+                    <ul class="text-5xl font-black uppercase space-y-6 text-left border-l-8 border-blue-600 pl-8 ml-8">\
+                        <li>1 KATA NAMA</li>\
+                        <li>1 KATA KERJA</li>\
+                        <li>1 KATA ADJEKTIF</li>\
+                    </ul>\
+                </div>\
+                <p class="mt-16 text-2xl font-bold uppercase tracking-widest text-red-200">Tahniah! Transisi tatabahasa anda cemerlang.</p>\
+            </div>\
+        </div>\
+\
+    </div>\
+\
+    <!-- LOGIK KAWALAN SLAID & SUARA -->\
+    <script>\
+        let currentSlide = 1;\
+        const totalSlides = 18; \
+        let zoomTimeout = null;\
+        \
+        // Sub-state untuk Latihan Berbilang\
+        let activeAdjQuiz = 1;\
+        let activeLisanQuiz = 1;\
+        let activeStretch = 1;\
+\
+        // Paparkan Banner Kejayaan Jawapan Betul (Tiada Bunyi)\
+        function triggerSuccessEffect() \{\
+            const banner = document.getElementById('success-banner');\
+            banner.style.display = 'block';\
+            setTimeout(() => \{\
+                banner.style.display = 'none';\
+            \}, 2500);\
+        \}\
+\
+        // Beralih ke mod mengajar\
+        function startClass() \{\
+            document.querySelectorAll('.view-mode').forEach(v => v.classList.remove('active'));\
+            document.getElementById('teacher-view').classList.add('active');\
+        \}\
+\
+        // Navigasi Slaid\
+        window.changeSlide = (n) => \{\
+            document.getElementById(`t-slide-$\{currentSlide\}`).classList.remove('active');\
+            currentSlide += n;\
+            if(currentSlide < 1) currentSlide = 1;\
+            if(currentSlide > totalSlides) currentSlide = totalSlides;\
+            document.getElementById(`t-slide-$\{currentSlide\}`).classList.add('active');\
+            \
+            let slideFormat = currentSlide < 10 ? `0$\{currentSlide\}` : `$\{currentSlide\}`;\
+            document.getElementById('slide-counter').innerText = `$\{slideFormat\}/$\{totalSlides\}`;\
+            \
+            // Reset Slaid Kategori Kata Nama\
+            if (currentSlide === 5) \{\
+                ['kat-manusia', 'kat-haiwan', 'kat-tempat', 'kat-benda'].forEach(id => \{\
+                    document.getElementById(id).innerText = "_______";\
+                    document.getElementById(id).className = "text-3xl font-black uppercase text-center text-slate-300";\
+                \});\
+            \}\
+\
+            // Reset Slaid Kata Kerja Bergambar\
+            if (currentSlide === 9) \{\
+                document.getElementById('verb-teka-blank').innerText = "________";\
+                document.getElementById('verb-teka-blank').className = "text-5xl font-black text-slate-500 underline decoration-8 underline-offset-8";\
+            \}\
+\
+            // Reset Slaid Charades\
+            if (currentSlide === 10) \{\
+                document.getElementById('charade-placeholder').style.display = 'block';\
+                document.getElementById('charade-visual-box').style.display = 'none';\
+            \}\
+\
+            // Reset Slaid Kata Adjektif Bergambar\
+            if (currentSlide === 13) \{\
+                document.getElementById('adj-speech-blank').innerText = "________";\
+                document.getElementById('adj-speech-blank').className = "text-6xl font-black text-slate-500 underline decoration-8 underline-offset-8 mt-4";\
+            \}\
+\
+            // Reset Slaid 14 (Kata Adjektif Quiz - 4 Soalan)\
+            if (currentSlide === 14) \{\
+                activeAdjQuiz = 1;\
+                updateAdjQuizView();\
+                for(let i=1; i<=4; i++) \{\
+                    document.getElementById(`adj-blank-$\{i\}`).innerText = "________";\
+                    document.getElementById(`adj-blank-$\{i\}`).className = "text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]";\
+                \}\
+            \}\
+\
+            // Reset Slaid Lisan Kuiz (4 Soalan)\
+            if (currentSlide === 16) \{\
+                activeLisanQuiz = 1;\
+                updateLisanQuizView();\
+                for(let i=1; i<=4; i++) \{\
+                    document.getElementById(`quiz-blank-$\{i\}`).innerText = "________";\
+                    document.getElementById(`quiz-blank-$\{i\}`).className = "text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]";\
+                \}\
+            \}\
+\
+            // Reset Slaid Stretch Pasif (4 Soalan)\
+            if (currentSlide === 17) \{\
+                activeStretch = 1;\
+                updateStretchView();\
+                for(let i=1; i<=4; i++) \{\
+                    document.getElementById(`stretch-blank-$\{i\}`).innerText = "________";\
+                    document.getElementById(`stretch-blank-$\{i\}`).className = "text-slate-600 inline-block border-b-8 border-slate-600 min-w-[200px]";\
+                \}\
+            \}\
+        \};\
+\
+        // Kawalan TLAC Overlay\
+        window.openTLAC = (tag, msg) => \{\
+            document.getElementById('tlac-tag').innerText = tag;\
+            document.getElementById('tlac-msg').innerText = msg;\
+            document.getElementById('tlac-overlay').style.display = 'flex';\
+        \};\
+        \
+        window.closeTLAC = () => \{\
+            document.getElementById('tlac-overlay').style.display = 'none';\
+        \};\
+\
+        // Slaid 5: Kategori Kata Nama\
+        window.revealKategori = (id, value) => \{\
+            const el = document.getElementById(id);\
+            el.innerText = value;\
+            el.className = "text-3xl font-black uppercase text-center text-blue-600 animate-bounce";\
+            triggerSuccessEffect();\
+        \};\
+\
+        window.revealAllKategori = () => \{\
+            revealKategori('kat-manusia', 'PEMANDU');\
+            revealKategori('kat-haiwan', 'KUCING');\
+            revealKategori('kat-tempat', 'STESEN');\
+            revealKategori('kat-benda', 'TIKET');\
+        \};\
+\
+        // Slaid 9: Kata Kerja Jawapan Bergambar\
+        window.revealVerbAnswer = (id, value) => \{\
+            const el = document.getElementById(id);\
+            el.innerText = value;\
+            el.className = "text-5xl font-black text-green-500 underline decoration-8 underline-offset-8 animate-bounce";\
+            triggerSuccessEffect();\
+        \};\
+\
+        // Slaid 10: Charades Demostration (GIF Replacement)\
+        window.triggerCharadeVisual = (srcGif, label) => \{\
+            document.getElementById('charade-placeholder').style.display = 'none';\
+            const visualBox = document.getElementById('charade-visual-box');\
+            visualBox.style.display = 'flex';\
+            \
+            const gifEl = document.getElementById('charade-animation-demo');\
+            const labelEl = document.getElementById('charade-demo-label');\
+\
+            gifEl.src = srcGif;\
+            labelEl.innerText = label;\
+            \
+            // Fallback colors if gif not found yet\
+            if(srcGif.includes('memandu')) gifEl.style.backgroundColor = '#1e293b';\
+            if(srcGif.includes('membaca')) gifEl.style.backgroundColor = '#0f172a';\
+            if(srcGif.includes('menjerit')) gifEl.style.backgroundColor = '#334155';\
+            \
+            triggerSuccessEffect();\
+        \};\
+\
+        // Slaid 13: Kata Adjektif Bergambar\
+        window.checkManualAdjective = (value) => \{\
+            const el = document.getElementById('adj-speech-blank');\
+            el.innerText = value;\
+            el.className = "text-6xl font-black text-green-500 underline decoration-8 underline-offset-8 mt-4 animate-bounce";\
+            triggerSuccessEffect();\
+        \};\
+\
+        // Slaid 14: Sub-kuiz Kata Adjektif (4 Soalan)\
+        function updateAdjQuizView() \{\
+            document.querySelectorAll('.adj-quiz-step').forEach(step => step.classList.add('hidden'));\
+            document.getElementById(`adj-q-$\{activeAdjQuiz\}`).classList.remove('hidden');\
+            document.getElementById('adj-quiz-counter').innerText = `$\{activeAdjQuiz\} / 4`;\
+        \}\
+\
+        window.nextAdjQuiz = () => \{\
+            if (activeAdjQuiz < 4) \{ activeAdjQuiz++; updateAdjQuizView(); \}\
+        \};\
+\
+        window.prevAdjQuiz = () => \{\
+            if (activeAdjQuiz > 1) \{ activeAdjQuiz--; updateAdjQuizView(); \}\
+        \};\
+\
+        window.checkAdjQuizAnswer = (num, value) => \{\
+            const el = document.getElementById(`adj-blank-$\{num\}`);\
+            if ((num === 1 && value === 'BISING') || \
+                (num === 2 && value === 'BERAT') || \
+                (num === 3 && value === 'LAJU') ||\
+                (num === 4 && value === 'KOTOR')) \{\
+                el.innerText = value;\
+                el.className = "text-green-600 font-black underline";\
+                triggerSuccessEffect();\
+            \} else \{\
+                el.innerText = "SALAH";\
+                el.className = "text-red-500 font-black underline animate-bounce";\
+                setTimeout(() => \{\
+                    el.innerText = "________";\
+                    el.className = "text-slate-300 inline-block border-b-8 border-slate-300 min-w-[200px]";\
+                \}, 2000);\
+            \}\
+        \};\
+\
+        // Slaid 16: Lisan Kuiz Keseluruhan (4 Soalan)\
+        function updateLisanQuizView() \{\
+            document.querySelectorAll('.lisan-quiz-step').forEach(step => step.classList.add('hidden'));\
+            document.getElementById(`lisan-q-$\{activeLisanQuiz\}`).classList.remove('hidden');\
+            document.getElementById('lisan-quiz-counter').innerText = `$\{activeLisanQuiz\} / 4`;\
+        \}\
+\
+        window.nextLisanQuiz = () => \{\
+            if (activeLisanQuiz < 4) \{ activeLisanQuiz++; updateLisanQuizView(); \}\
+        \};\
+\
+        window.prevLisanQuiz = () => \{\
+            if (activeLisanQuiz > 1) \{ activeLisanQuiz--; updateLisanQuizView(); \}\
+        \};\
+\
+        window.revealQuizAnswer = (num, answer) => \{\
+            const el = document.getElementById(`quiz-blank-$\{num\}`);\
+            el.innerText = answer;\
+            el.className = "text-green-600 font-black underline";\
+            triggerSuccessEffect();\
+        \};\
+\
+        // Slaid 17: Stretch Pasif (4 Soalan)\
+        function updateStretchView() \{\
+            document.querySelectorAll('.stretch-step').forEach(step => step.classList.add('hidden'));\
+            document.getElementById(`stretch-q-$\{activeStretch\}`).classList.remove('hidden');\
+            document.getElementById('stretch-counter').innerText = `$\{activeStretch\} / 4`;\
+        \}\
+\
+        window.nextStretch = () => \{\
+            if (activeStretch < 4) \{ activeStretch++; updateStretchView(); \}\
+        \};\
+\
+        window.prevStretch = () => \{\
+            if (activeStretch > 1) \{ activeStretch--; updateStretchView(); \}\
+        \};\
+\
+        window.revealStretchAnswer = (num, answer) => \{\
+            const el = document.getElementById(`stretch-blank-$\{num\}`);\
+            el.innerText = answer;\
+            el.className = "text-green-400 font-black underline";\
+            triggerSuccessEffect();\
+        \};\
+\
+        // Kawalan Magik Zoom Gambar Kosa Kata - FULLPAGE ZOOM\
+        window.triggerZoomImage = (src, label) => \{\
+            const overlay = document.getElementById('voice-zoom-overlay');\
+            const img = document.getElementById('voice-zoom-img');\
+            const labelEl = document.getElementById('voice-zoom-label');\
+\
+            if (zoomTimeout) clearTimeout(zoomTimeout);\
+\
+            img.src = src;\
+            labelEl.innerText = label;\
+            overlay.classList.remove('hidden');\
+            overlay.classList.add('flex');\
+\
+            zoomTimeout = setTimeout(() => \{\
+                closeZoomImage();\
+            \}, 3000);\
+        \};\
+\
+        window.closeZoomImage = () => \{\
+            const overlay = document.getElementById('voice-zoom-overlay');\
+            overlay.classList.remove('flex');\
+            overlay.classList.add('hidden');\
+            if (zoomTimeout) clearTimeout(zoomTimeout);\
+        \};\
+\
+        // Trigger Zoom Pada Slaid Aktif Guna Suara "Gambar"\
+        const triggerActiveSlideZoom = () => \{\
+            const activeSlide = document.querySelector('.slide.active');\
+            if(activeSlide) \{\
+                // Cari gambar utama yang ada data-zoomable\
+                const targetImg = activeSlide.querySelector('img[data-zoomable="true"]');\
+                if(targetImg) \{\
+                    // Extract label based on current slide context or default to 'GAMBAR'\
+                    let label = "FOKUS GAMBAR";\
+                    if(targetImg.src.includes('bas')) label = "BAS";\
+                    if(targetImg.src.includes('beg')) label = "BEG";\
+                    if(targetImg.src.includes('berlari')) label = "BERLARI";\
+                    if(targetImg.src.includes('membawa')) label = "MEMBAWA";\
+                    if(targetImg.src.includes('sesak')) label = "SESAK";\
+                    if(targetImg.src.includes('berat')) label = "BERAT";\
+                    \
+                    triggerZoomImage(targetImg.src, label);\
+                \} else \{\
+                    console.log("Tiada gambar zoomable di slaid ini.");\
+                \}\
+            \}\
+        \};\
+\
+        // PENGECAMAN SUARA GLOBAL (Web Speech API)\
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;\
+        let recognition;\
+        let isVoiceModeActive = false;\
+        \
+        if (SpeechRecognition) \{\
+            recognition = new SpeechRecognition();\
+            recognition.lang = 'ms-MY'; \
+            recognition.continuous = true; \
+            recognition.interimResults = true; \
+        \}\
+\
+        window.toggleVoiceControl = () => \{\
+            if (!recognition) \{\
+                alert("Pelayar web anda tidak menyokong Pengecaman Suara. Guna Chrome/Edge terkini.");\
+                return;\
+            \}\
+\
+            const btn = document.getElementById('voice-toggle-btn');\
+            const statusText = document.getElementById('voice-status-text');\
+\
+            if (isVoiceModeActive) \{\
+                recognition.stop();\
+                isVoiceModeActive = false;\
+                btn.innerText = "\uc0\u55356 \u57252  SUARA: OFF";\
+                btn.classList.replace('text-green-600', 'text-red-600');\
+                statusText.classList.add('hidden');\
+            \} else \{\
+                try \{ \
+                    recognition.start(); \
+                    isVoiceModeActive = true;\
+                    btn.innerText = "\uc0\u55356 \u57252  SUARA: ON";\
+                    btn.classList.replace('text-red-600', 'text-green-600');\
+                    statusText.classList.remove('hidden');\
+                    statusText.innerText = "Sedia Mendengar...";\
+                \} catch(e) \{\
+                    console.log("Mic sedang digunakan/ralat.");\
+                \}\
+            \}\
+        \};\
+\
+        const resetSpeech = () => \{\
+            if(isVoiceModeActive && recognition) \{\
+                try \{ recognition.abort(); \} catch(e)\{\}\
+            \}\
+        \};\
+\
+        if (SpeechRecognition) \{\
+            recognition.onend = () => \{\
+                if (isVoiceModeActive) \{\
+                    try \{ recognition.start(); \} catch(e)\{\}\
+                \}\
+            \};\
+\
+            recognition.onresult = (event) => \{\
+                let latestResult = "";\
+                for (let i = event.resultIndex; i < event.results.length; ++i) \{\
+                    latestResult += event.results[i][0].transcript.toLowerCase();\
+                \}\
+                latestResult = latestResult.trim();\
+                if(!latestResult) return;\
+\
+                const statusText = document.getElementById('voice-status-text');\
+                statusText.innerText = `Dikesan: "$\{latestResult.toUpperCase()\}"`;\
+\
+                const checkWord = (wordsArray) => wordsArray.some(word => latestResult.includes(word));\
+\
+                // KAWALAN NAVIGASI SLID\
+                if (checkWord(['seterusnya', 'depan', 'next', 'sebelah', 'next slide', 'slide seterusnya'])) \{\
+                    changeSlide(1); resetSpeech(); return;\
+                \}\
+                if (checkWord(['sebelumnya', 'balik', 'kembali', 'previous', 'belakang', 'previous slide', 'slide sebelumnya'])) \{\
+                    changeSlide(-1); resetSpeech(); return;\
+                \}\
+\
+                // KAWALAN PENUTUP GAMBAR\
+                if (checkWord(['tutup gambar', 'tutup', 'close', 'padam', 'tutup balik'])) \{\
+                    closeZoomImage(); resetSpeech(); return;\
+                \}\
+\
+                // ZOOM GAMBAR UTAMA SLAID SEMASA (Arahan Baru)\
+                if (checkWord(['gambar', 'tunjuk gambar', 'besarkan', 'zoom'])) \{\
+                    triggerActiveSlideZoom(); resetSpeech(); return;\
+                \}\
+\
+                // KOSA KATA TRIGGERS (Auto Fullpage Zoom)\
+                if (checkWord(['bas', 'bus', 'pas', 'fast'])) \{\
+                    triggerZoomImage('bas.jpg', 'BAS'); resetSpeech(); return;\
+                \}\
+                if (checkWord(['beg', 'bag', 'bak', 'begs', 'back', 'pack'])) \{\
+                    triggerZoomImage('beg.jpg', 'BEG'); resetSpeech(); return;\
+                \}\
+                if (checkWord(['berlari', 'lari', 'run'])) \{\
+                    triggerZoomImage('berlari.jpg', 'BERLARI'); resetSpeech(); return;\
+                \}\
+                if (checkWord(['bawa', 'membawa', 'bawah', 'carry'])) \{\
+                    triggerZoomImage('membawa.jpg', 'MEMBAWA'); resetSpeech(); return;\
+                \}\
+                if (checkWord(['sesak', 'sesat', 'susah', 'ramai', 'crowded'])) \{\
+                    triggerZoomImage('sesak.jpg', 'SESAK'); resetSpeech(); return;\
+                \}\
+                if (checkWord(['berat', 'berap', 'heavy'])) \{\
+                    triggerZoomImage('berat.jpg', 'BERAT'); resetSpeech(); return;\
+                \}\
+\
+                // Slaid 5 Kategori Kata Nama\
+                if (currentSlide === 5) \{\
+                    if (checkWord(['manusia', 'ejen', 'orang', 'pemandu'])) \{ revealKategori('kat-manusia', 'PEMANDU'); resetSpeech(); \}\
+                    else if (checkWord(['haiwan', 'binatang', 'kucing'])) \{ revealKategori('kat-haiwan', 'KUCING'); resetSpeech(); \}\
+                    else if (checkWord(['tempat', 'station', 'stesen'])) \{ revealKategori('kat-tempat', 'STESEN'); resetSpeech(); \}\
+                    else if (checkWord(['benda', 'barang', 'bag', 'tiket'])) \{ revealKategori('kat-benda', 'TIKET'); resetSpeech(); \}\
+                \}\
+\
+                // Slaid 9 Kata Kerja bergambar\
+                if (currentSlide === 9) \{\
+                    if (checkWord(['lari', 'berlari'])) \{\
+                        revealVerbAnswer('verb-teka-blank', 'BERLARI'); resetSpeech();\
+                    \}\
+                \}\
+\
+                // Slaid 10 Charades\
+                if (currentSlide === 10) \{\
+                    if (checkWord(['pandu', 'memandu'])) \{ triggerCharadeVisual('memandu.gif', 'MEMANDU'); resetSpeech(); \}\
+                    else if (checkWord(['baca', 'membaca'])) \{ triggerCharadeVisual('membaca.gif', 'MEMBACA'); resetSpeech(); \}\
+                    else if (checkWord(['jerit', 'menjerit'])) \{ triggerCharadeVisual('menjerit.gif', 'MENJERIT'); resetSpeech(); \}\
+                \}\
+\
+                // Slaid 13 Kata Adjektif bergambar\
+                if (currentSlide === 13) \{\
+                    if (checkWord(['sesak', 'penuh', 'ramai'])) \{ checkManualAdjective('SESAK'); resetSpeech(); \}\
+                \}\
+\
+                // KAWALAN JAWAPAN KUIZ ADJEKTIF (Slaid 14)\
+                if (currentSlide === 14) \{\
+                    const el = document.getElementById(`adj-blank-$\{activeAdjQuiz\}`);\
+                    if (activeAdjQuiz === 1 && checkWord(['bising', 'kuat'])) \{ el.innerText = "BISING"; el.className = "text-green-600 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeAdjQuiz === 2 && checkWord(['berat', 'berap'])) \{ el.innerText = "BERAT"; el.className = "text-green-600 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeAdjQuiz === 3 && checkWord(['laju', 'fast'])) \{ el.innerText = "LAJU"; el.className = "text-green-600 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeAdjQuiz === 4 && checkWord(['kotor', 'busuk'])) \{ el.innerText = "KOTOR"; el.className = "text-green-600 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                \}\
+\
+                // KAWALAN JAWAPAN KUIZ LISAN (Slaid 16)\
+                if (currentSlide === 16) \{\
+                    const el = document.getElementById(`quiz-blank-$\{activeLisanQuiz\}`);\
+                    if (activeLisanQuiz === 1 && checkWord(['bawa', 'membawa', 'angkat', 'mengangkat'])) \{ el.innerText = "MEMBAWA"; el.className = "text-green-600 font-black underline animate-bounce"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeLisanQuiz === 2 && checkWord(['bas', 'bus', 'pas'])) \{ el.innerText = "BAS"; el.className = "text-green-600 font-black underline animate-bounce"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeLisanQuiz === 3 && checkWord(['bising', 'riuh', 'sesak'])) \{ el.innerText = "BISING"; el.className = "text-green-600 font-black underline animate-bounce"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeLisanQuiz === 4 && checkWord(['tiket', 'ticket'])) \{ el.innerText = "TIKET"; el.className = "text-green-600 font-black underline animate-bounce"; triggerSuccessEffect(); resetSpeech(); \}\
+                \}\
+\
+                // KAWALAN JAWAPAN PASIF (Slaid 17)\
+                if (currentSlide === 17) \{\
+                    const el = document.getElementById(`stretch-blank-$\{activeStretch\}`);\
+                    if (activeStretch === 1 && checkWord(['diperiksa', 'periksa'])) \{ el.innerText = "DIPERIKSA"; el.className = "text-green-400 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeStretch === 2 && checkWord(['dibeli', 'beli'])) \{ el.innerText = "DIBELI"; el.className = "text-green-400 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeStretch === 3 && checkWord(['ditubuhkan', 'tubuh'])) \{ el.innerText = "DITUBUHKAN"; el.className = "text-green-400 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                    else if (activeStretch === 4 && checkWord(['dibersihkan', 'bersih', 'cuci'])) \{ el.innerText = "DIBERSIHKAN"; el.className = "text-green-400 font-black underline"; triggerSuccessEffect(); resetSpeech(); \}\
+                \}\
+            \};\
+        \}\
+\
+        // SOKONGAN KEYBOARD (Arrows & Fullscreen 'F')\
+        document.addEventListener('keydown', (e) => \{\
+            if (e.key.toLowerCase() === 'f') \{\
+                if (!document.fullscreenElement) \{\
+                    document.documentElement.requestFullscreen().catch((err) => \{\
+                        console.log("Ralat masuk fullscreen: " + err.message);\
+                    \});\
+                \} else \{\
+                    document.exitFullscreen();\
+                \}\
+            \}\
+            if (document.getElementById('teacher-view').classList.contains('active')) \{\
+                if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);\
+                if (e.key === 'ArrowLeft') changeSlide(-1);\
+            \}\
+        \});\
+    </script>\
+</body>\
+</html>}
